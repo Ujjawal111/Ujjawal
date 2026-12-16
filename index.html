@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>शाही विवाह पत्रिका • Ujjawal & Uma</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Montserrat:wght@400;500;600;700&family=Rozha+One&family=Yatra+One&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --patrika-cream: #fbf3e4;
+      --patrika-sand: #f2e1c3;
+      --royal-maroon: #6e0d18;
+      --deep-garnet: #3b050b;
+      --antique-gold: #b88328;
+      --bright-gold: #e6b856;
+      --gold-tint: #fff3d1;
+      --emerald-ink: #134a42;
+      --ink-brown: #2e1710;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: #22060a;
+      color: var(--ink-brown);
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* FLOATING GOLD & ROSE PETALS */
+    #patrika-petals {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* MAIN ROYAL PATRIKA SHEET */
+    .patrika-container {
+      max-width: 470px;
+      margin: 0 auto;
+      background: radial-gradient(circle at 50% 0%, #fffaf0 0%, var(--patrika-cream) 55%, var(--patrika-sand) 100%);
+      box-shadow: 0 0 65px rgba(0, 0, 0, 0.9);
+      position: relative;
+      border-left: 6px solid var(--antique-gold);
+      border-right: 6px solid var(--antique-gold);
+      overflow: hidden;
+    }
+
+    /* INNER ORNATE DOUBLE BORDER FRAME */
+    .inner-ornate-border {
+      margin: 10px;
+      border: 2px solid var(--antique-gold);
+      border-radius: 14px;
+      position: relative;
+      padding-bottom: 36px;
+    }
+
+    .inner-ornate-border::before {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border: 1px dashed rgba(184, 131, 40, 0.55);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+
+    /* ================= 1. TOP ROYAL CREST & GANESH VANDANA ================= */
+    .patrika-header {
+      background: linear-gradient(180deg, var(--deep-garnet) 0%, var(--royal-maroon) 85%, #82121f 100%);
+      color: var(--gold-tint);
+      padding: 28px 18px 42px 18px;
+      text-align: center;
+      border-radius: 11px 11px 0 0;
+      border-bottom: 4px solid var(--bright-gold);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ROTATING BACKGROUND MANDALA WATERMARK */
+    .mandala-bg-spin {
+      position: absolute;
+      top: -70px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 280px;
+      height: 280px;
+      opacity: 0.14;
+      pointer-events: none;
+      animation: slowMandala 36s linear infinite;
+    }
+
+    @keyframes slowMandala {
+      from { transform: translateX(-50%) rotate(0deg); }
+      to { transform: translateX(-50%) rotate(360deg); }
+    }
+
+    .ganesh-tilak {
+      font-size: 1.8rem;
+      line-height: 1;
+      margin-bottom: 4px;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.5));
+    }
+
+    .mantra-shri {
+      font-family: 'Rozha One', serif;
+      font-size: 1.15rem;
+      color: var(--bright-gold);
+      letter-spacing: 1.5px;
+    }
+
+    .shloka-sanskrit {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.92rem;
+      color: #f9e6b8;
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+
+    .patrika-badge-pill {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 5px 18px;
+      background: rgba(230, 184, 86, 0.16);
+      border: 1.5px solid var(--bright-gold);
+      border-radius: 25px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--gold-tint);
+    }
+
+    /* JHAROKHA HERO PORTRAIT */
+    .hero-jharokha {
+      width: 82%;
+      margin: 20px auto 0 auto;
+      padding: 7px;
+      background: linear-gradient(135deg, #ffe394, #a87119, #ffe394);
+      border-radius: 170px 170px 18px 18px;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.55);
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-jharokha img {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+      border-radius: 164px 164px 13px 13px;
+      display: block;
+    }
+
+    .patrika-couple-names {
+      font-family: 'Yatra One', cursive;
+      font-size: 2.65rem;
+      color: var(--gold-tint);
+      margin-top: 18px;
+      line-height: 1.12;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+    }
+
+    .patrika-ampersand {
+      font-family: 'Rozha One', serif;
+      font-size: 1.5rem;
+      color: var(--bright-gold);
+      display: block;
+      margin: 2px 0;
+    }
+
+    .patrika-date-banner {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 8px 24px;
+      background: linear-gradient(135deg, #f5cd73, #c48824);
+      color: var(--deep-garnet);
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 2.5px;
+      border-radius: 30px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+    }
+
+    /* ORNATE DIVIDER */
+    .ornate-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 26px auto 16px auto;
+      width: 80%;
+      color: var(--antique-gold);
+      font-size: 0.9rem;
+    }
+
+    .ornate-divider::before, .ornate-divider::after {
+      content: '';
+      flex: 1;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--antique-gold), transparent);
+    }
+
+    /* ================= 2. NIMANTRAN PATRIKA LETTER ================= */
+    .section-pad {
+      padding: 12px 18px 26px 18px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .title-hindi {
+      font-family: 'Rozha One', serif;
+      font-size: 1.8rem;
+      color: var(--royal-maroon);
+      line-height: 1.2;
+    }
+
+    .title-eng {
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--antique-gold);
+      margin-bottom: 14px;
+    }
+
+    .letter-parchment {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid #dfba74;
+      border-radius: 16px;
+      padding: 20px 16px;
+      box-shadow: 0 8px 24px rgba(110, 13, 24, 0.06);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.12rem;
+      line-height: 1.65;
+      color: #361910;
+    }
+
+    /* ================= 3. VAR - VADHU ROYAL CARDS ================= */
+    .couple-cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .royal-bio-card {
+      background: #fffdf9;
+      border: 2px solid var(--antique-gold);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      box-shadow: 0 8px 20px rgba(59, 5, 11, 0.08);
+    }
+
+    .royal-bio-card.bride-side {
+      flex-direction: row-reverse;
+      text-align: right;
+    }
+
+    .royal-bio-card img {
+      width: 108px;
+      height: 132px;
+      object-fit: cover;
+      border-radius: 54px 54px 12px 12px;
+      border: 2.5px solid var(--royal-maroon);
+      flex-shrink: 0;
+    }
+
+    .bio-prefix {
+      font-family: 'Rozha One', serif;
+      font-size: 0.88rem;
+      color: var(--royal-maroon);
+    }
+
+    .bio-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--emerald-ink);
+      margin: 2px 0 4px 0;
+    }
+
+    .bio-detail {
+      font-size: 0.8rem;
+      color: #543326;
+      line-height: 1.45;
+    }
+
+    /* ================= 4. HIGHLIGHTED SWARUCHI BHOJ & CEREMONIES ================= */
+    .ceremonies-band {
+      background: linear-gradient(180deg, var(--royal-maroon) 0%, var(--deep-garnet) 100%);
+      margin: 14px 10px;
+      border-radius: 18px;
+      padding: 28px 14px;
+      border: 2px solid var(--bright-gold);
+      color: var(--gold-tint);
+      text-align: center;
+    }
+
+    /* GRAND HIGHLIGHTED SWARUCHI BHOJ BOX */
+    .swaruchi-grand-box {
+      background: linear-gradient(145deg, #fffef9 0%, #ffefc7 100%);
+      color: var(--ink-brown);
+      border-radius: 20px;
+      padding: 24px 14px;
+      margin: 14px 0 24px 0;
+      border: 3.5px solid #ffd54f;
+      box-shadow: 0 0 30px rgba(255, 213, 79, 0.55), 0 14px 28px rgba(0,0,0,0.45);
+      animation: royalShimmer 2.8s infinite ease-in-out;
+    }
+
+    @keyframes royalShimmer {
+      0%, 100% { box-shadow: 0 0 22px rgba(255, 213, 79, 0.45), 0 12px 26px rgba(0,0,0,0.4); transform: scale(1); }
+      50% { box-shadow: 0 0 40px rgba(255, 213, 79, 0.85), 0 16px 32px rgba(0,0,0,0.5); transform: scale(1.015); }
+    }
+
+    .grand-tag {
+      display: inline-block;
+      background: var(--royal-maroon);
+      color: #ffe299;
+      font-family: 'Rozha One', serif;
+      font-size: 0.86rem;
+      padding: 4px 16px;
+      border-radius: 20px;
+      border: 1.5px solid var(--bright-gold);
+      margin-bottom: 8px;
+    }
+
+    .grand-title {
+      font-family: 'Yatra One', cursive;
+      font-size: 2.2rem;
+      color: var(--royal-maroon);
+      line-height: 1.15;
+    }
+
+    .grand-date {
+      font-family: 'Rozha One', serif;
+      font-size: 1.08rem;
+      color: #8c4600;
+      margin-top: 6px;
+    }
+
+    .grand-time {
+      display: inline-block;
+      background: #fff;
+      border: 1.5px solid var(--antique-gold);
+      border-radius: 10px;
+      padding: 6px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--emerald-ink);
+      margin-top: 8px;
+    }
+
+    .grand-venue {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--royal-maroon);
+      margin-top: 10px;
+    }
+
+    /* PATRIKA EVENT ROW CARDS */
+    .patrika-event-card {
+      background: var(--patrika-cream);
+      color: var(--ink-brown);
+      border-radius: 16px;
+      padding: 18px 14px;
+      margin: 14px 0;
+      border: 2px solid var(--bright-gold);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+    }
+
+    .ev-date-chip {
+      display: inline-block;
+      background: var(--emerald-ink);
+      color: var(--gold-tint);
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      padding: 4px 12px;
+      border-radius: 14px;
+      margin-bottom: 6px;
+    }
+
+    .ev-name {
+      font-family: 'Yatra One', cursive;
+      font-size: 1.7rem;
+      color: var(--royal-maroon);
+    }
+
+    .ev-time {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--emerald-ink);
+      margin-top: 4px;
+    }
+
+    .ev-venue {
+      font-size: 0.82rem;
+      color: #543326;
+      margin-top: 4px;
+    }
+
+    .loc-btn {
+      display: inline-block;
+      margin-top: 11px;
+      padding: 8px 20px;
+      background: linear-gradient(135deg, var(--royal-maroon), #8f1422);
+      color: var(--gold-tint);
+      text-decoration: none;
+      border-radius: 24px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      border: 1px solid var(--bright-gold);
+    }
+
+    .baraat-sandesh {
+      background: #fff9eb;
+      color: var(--royal-maroon);
+      border: 2px dashed var(--bright-gold);
+      border-radius: 14px;
+      padding: 15px 12px;
+      margin-top: 18px;
+      font-size: 0.84rem;
+      line-height: 1.6;
+      font-weight: 500;
+    }
+
+    /* ================= 5. COUNTDOWN, GALLERY, RSVP & DARSHANABHILASHI ================= */
+    .cd-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 12px 0 26px 0;
+    }
+
+    .cd-tile {
+      background: #fff;
+      border: 1.5px solid var(--antique-gold);
+      border-radius: 12px;
+      padding: 10px 4px;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.05);
+    }
+
+    .cd-num {
+      font-family: 'Cinzel', serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--royal-maroon);
+    }
+
+    .cd-unit {
+      font-size: 0.58rem;
+      font-weight: 700;
+      color: #6e4736;
+    }
+
+    .gallery-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .gallery-pair img {
+      width: 100%;
+      height: 215px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 2px solid var(--antique-gold);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .rsvp-card {
+      background: #fffdf9;
+      border: 2px solid var(--antique-gold);
+      border-radius: 18px;
+      padding: 20px 16px;
+      margin-top: 26px;
+      box-shadow: 0 10px 25px rgba(110, 13, 24, 0.07);
+    }
+
+    .rsvp-input {
+      width: 100%;
+      padding: 12px 14px;
+      margin: 7px 0;
+      border: 1.5px solid #dec084;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      background: #fff;
+    }
+
+    .rsvp-btn {
+      width: 100%;
+      padding: 13px;
+      margin-top: 8px;
+      background: linear-gradient(135deg, var(--emerald-ink), #0b302b);
+      color: var(--gold-tint);
+      border: 1.5px solid var(--bright-gold);
+      border-radius: 25px;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 1.2px;
+      cursor: pointer;
+    }
+
+    .parivar-footer-box {
+      margin-top: 24px;
+      padding: 16px 12px;
+      background: rgba(110, 13, 24, 0.06);
+      border-top: 1.5px solid var(--antique-gold);
+      border-bottom: 1.5px solid var(--antique-gold);
+      border-radius: 12px;
+    }
+
+    .music-fab {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--royal-maroon);
+      color: var(--gold-tint);
+      border: 2px solid var(--bright-gold);
+      font-size: 1.2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      z-index: 1000;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="patrika-petals"></canvas>
+
+  <audio id="bg-music" loop>
+    <source src="music.mp3.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="patrika-container">
+    <div class="inner-ornate-border">
+
+      <!-- 1. ROYAL HEADER & GANESH VANDANA -->
+      <header class="patrika-header">
+        <!-- Mandala SVG Watermark -->
+        <svg class="mandala-bg-spin" viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="90" fill="none" stroke="#ffd54f" stroke-width="2" stroke-dasharray="6 4"/>
+          <circle cx="100" cy="100" r="70" fill="none" stroke="#ffd54f" stroke-width="1.5"/>
+          <circle cx="100" cy="100" r="48" fill="none" stroke="#ffd54f" stroke-width="2" stroke-dasharray="4 4"/>
+          <polygon points="100,10 122,78 190,100 122,122 100,190 78,122 10,100 78,78" fill="none" stroke="#ffd54f" stroke-width="1.5"/>
+          <polygon points="36,36 100,68 164,36 132,100 164,164 100,132 36,164 68,100" fill="none" stroke="#ffd54f" stroke-width="1.5"/>
+        </svg>
+
+        <div class="ganesh-tilak">🕉️</div>
+        <div class="mantra-shri">॥ श्री गणेशाय नमः ॥</div>
+        <div class="shloka-sanskrit">
+          वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br>
+          निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥
+        </div>
+
+        <div class="patrika-badge-pill">शाही विवाह पत्रिका</div>
+
+        <div class="hero-jharokha">
+          <img src="hero.jpg.JPG" alt="Ujjawal & Uma">
+        </div>
+
+        <div class="patrika-couple-names">
+          Ujjawal
+          <span class="patrika-ampersand">संग</span>
+          Uma
+        </div>
+
+        <div class="patrika-date-banner">16 FEBRUARY 2027</div>
+        <div style="font-size:0.72rem; letter-spacing:2px; color:#f7dca1; margin-top:10px;">#UJJAWALWEDSUMA</div>
+      </header>
+
+      <!-- 2. MANGAL NIMANTRAN -->
+      <div class="ornate-divider">❖ ❁ ❖</div>
+      <section class="section-pad">
+        <div class="title-hindi">मंगल परिणय निमंत्रण</div>
+        <div class="title-eng">CORDIAL ROYAL INVITATION</div>
+        <div class="letter-parchment">
+          परमपिता परमेश्वर की असीम अनुकम्पा से <strong>पाटीदार परिवार</strong> आपको इस पावन पाणिग्रहण संस्कार में सपरिवार पधारकर वर-वधू को स्नेहाशीष प्रदान करने हेतु सादर आमंत्रित करता है।
+        </div>
+      </section>
+
+      <!-- 3. VAR & VADHU -->
+      <div class="ornate-divider">❖ ❁ ❖</div>
+      <section class="section-pad">
+        <div class="title-hindi">वर एवं वधू परिचय</div>
+        <div class="title-eng">THE GROOM &amp; THE BRIDE</div>
+
+        <div class="couple-cards-stack">
+          <div class="royal-bio-card">
+            <img src="groom.jpg.JPG" alt="Ujjawal Patidar">
+            <div>
+              <div class="bio-prefix">॥ चिरंजीवी ॥</div>
+              <div class="bio-name">Ujjawal Patidar</div>
+              <div class="bio-detail">
+                सुपुत्र: <strong>श्री विनोद पाटीदार</strong><br>
+                (S/o Vinod Patidar)<br>
+                निवासी: <strong>सिन्दौड़ा (Sindoda)</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="royal-bio-card bride-side">
+            <img src="bride.jpg.JPG" alt="Uma Patidar">
+            <div>
+              <div class="bio-prefix">॥ आयुष्मती ॥</div>
+              <div class="bio-name">Uma Patidar</div>
+              <div class="bio-detail">
+                सुपुत्री: <strong>श्री अंतर पाटीदार</strong><br>
+                (D/o Anter Patidar)<br>
+                निवासी: <strong>देहरियासाहू (Dehariyasahu)</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. ALL CEREMONIES & HIGHLIGHTED SWARUCHI BHOJ -->
+      <section class="ceremonies-band">
+        <div class="title-hindi" style="color:#ffe299;">मांगलिक कार्यक्रम</div>
+        <div class="title-eng" style="color:#f5d58e;">AUSPICIOUS WEDDING EVENTS</div>
+
+        <!-- MOST HIGHLIGHTED: SWARUCHI BHOJ -->
+        <div class="swaruchi-grand-box">
+          <span class="grand-tag">✦ विशेष आमंत्रण • स्नेहभोज ✦</span>
+          <div class="grand-title">स्वरुचि भोज</div>
+          <div class="grand-date">15 फरवरी 2027 (सोमवार)</div>
+          <div class="grand-time">⏰ सुबह 11:00 बजे से 4:00 बजे तक</div>
+          <div class="grand-venue">📍 पाटीदार धर्मशाला, सिन्दौड़ा</div>
+          <div style="margin-top:12px;">
+            <a href="https://maps.app.goo.gl/ZcpkE9jecWG9Z5BW9?g_st=ic" target="_blank" class="loc-btn" style="font-size:0.78rem; padding:10px 24px;">सिन्दौड़ा लोकेशन 📍</a>
+          </div>
+        </div>
+
+        <!-- 1. MATA PUJAN -->
+        <div class="patrika-event-card">
+          <span class="ev-date-chip">13 FEBRUARY 2027 • शनिवार</span>
+          <div class="ev-name">श्री माता पूजन</div>
+          <div class="ev-time">प्रातः 9:00 बजे</div>
+          <div class="ev-venue">📍 निज निवास, सिन्दौड़ा (Sindoda)</div>
+          <a href="https://maps.app.goo.gl/BSwRRr7JifubcEG89?g_st=ic" target="_blank" class="loc-btn">सिन्दौड़ा लोकेशन 📍</a>
+        </div>
+
+        <!-- 2. HALDI -->
+        <div class="patrika-event-card">
+          <span class="ev-date-chip">14 FEBRUARY 2027 • रविवार</span>
+          <div class="ev-name">हल्दी समारोह (Haldi)</div>
+          <div class="ev-time">प्रातः 8:00 बजे</div>
+          <div class="ev-venue">📍 निज निवास, सिन्दौड़ा (Sindoda)</div>
+          <a href="https://maps.app.goo.gl/BSwRRr7JifubcEG89?g_st=ic" target="_blank" class="loc-btn">सिन्दौड़ा लोकेशन 📍</a>
+        </div>
+
+        <!-- 3. GANESH PUJAN -->
+        <div class="patrika-event-card">
+          <span class="ev-date-chip">14 FEBRUARY 2027 • रविवार</span>
+          <div class="ev-name">श्री गणेश पूजन</div>
+          <div class="ev-time">दोपहर 1:30 बजे</div>
+          <div class="ev-venue">📍 निज निवास, सिन्दौड़ा (Sindoda)</div>
+          <a href="https://maps.app.goo.gl/BSwRRr7JifubcEG89?g_st=ic" target="_blank" class="loc-btn">सिन्दौड़ा लोकेशन 📍</a>
+        </div>
+
+        <!-- 4. SHUBH MANDAP -->
+        <div class="patrika-event-card">
+          <span class="ev-date-chip">14 FEBRUARY 2027 • रविवार</span>
+          <div class="ev-name">शुभ मण्डप</div>
+          <div class="ev-time">सायं 6:00 बजे</div>
+          <div class="ev-venue">📍 निज निवास, सिन्दौड़ा (Sindoda)</div>
+          <a href="https://maps.app.goo.gl/BSwRRr7JifubcEG89?g_st=ic" target="_blank" class="loc-btn">सिन्दौड़ा लोकेशन 📍</a>
+        </div>
+
+        <!-- 5. SANGEET -->
+        <div class="patrika-event-card">
+          <span class="ev-date-chip">15 FEBRUARY 2027 • सोमवार</span>
+          <div class="ev-name">संगीत संध्या (Sangeet)</div>
+          <div class="ev-time">सायं 8:00 बजे</div>
+          <div class="ev-venue">📍 निज निवास, सिन्दौड़ा (Sindoda)</div>
+          <a href="https://maps.app.goo.gl/BSwRRr7JifubcEG89?g_st=ic" target="_blank" class="loc-btn">सिन्दौड़ा लोकेशन 📍</a>
+        </div>
+
+        <!-- 6. SHUBH LAGNA -->
+        <div class="patrika-event-card">
+          <span class="ev-date-chip">16 FEBRUARY 2027 • मंगलवार</span>
+          <div class="ev-name">शुभ लग्न (Wedding)</div>
+          <div class="ev-time">प्रातः 11:00 बजे</div>
+          <div class="ev-venue">📍 देहरियासाहू (Dehariyasahu)</div>
+          <a href="https://maps.app.goo.gl/BPrnZkYRGVbJTXBa8?g_st=ic" target="_blank" class="loc-btn">देहरियासाहू लोकेशन 📍</a>
+        </div>
+
+        <!-- BARAAT NOTE -->
+        <div class="baraat-sandesh">
+          <strong>विशेष सूचना (नोट):</strong><br>
+          बारात व्याईजी सा. श्री गंगाराम जी / श्री अन्तरसिंह जी हिंगोनिया के यहाँ ता. 16 फरवरी 2027 को सुबह 6:00 बजे देहरियासाहू जायेगी।
+        </div>
+      </section>
+
+      <!-- 5. COUNTDOWN, MEMORIES & RSVP -->
+      <div class="ornate-divider">❖ ❁ ❖</div>
+      <section class="section-pad">
+        <div class="title-hindi">शुभ मुहूर्त की प्रतीक्षा</div>
+        <div class="title-eng">COUNTDOWN TO 16 FEBRUARY 2027</div>
+
+        <div class="cd-row">
+          <div class="cd-tile"><div class="cd-num" id="d">--</div><div class="cd-unit">DAYS</div></div>
+          <div class="cd-tile"><div class="cd-num" id="h">--</div><div class="cd-unit">HOURS</div></div>
+          <div class="cd-tile"><div class="cd-num" id="m">--</div><div class="cd-unit">MINS</div></div>
+          <div class="cd-tile"><div class="cd-num" id="s">--</div><div class="cd-unit">SECS</div></div>
+        </div>
+
+        <div class="title-hindi" style="font-size:1.55rem;">मधुर स्मृतियाँ</div>
+        <div class="gallery-pair">
+          <img src="couple.jpg.JPG" alt="Ujjawal & Uma">
+          <img src="couple1.jpg.JPG" alt="Ujjawal & Uma">
+        </div>
+
+        <div class="rsvp-card">
+          <div class="title-hindi" style="font-size:1.5rem;">स्नेह संदेश (RSVP)</div>
+          <p style="font-size:0.78rem; color:#633d2e; margin-bottom:10px;">अपना नाम एवं शुभकामना संदेश व्हाट्सएप पर भेजें</p>
+          <form onsubmit="sendPatrikaRSVP(event)">
+            <input type="text" id="g-name" class="rsvp-input" placeholder="आपका शुभ नाम (Your Name)" required>
+            <input type="text" id="g-wish" class="rsvp-input" placeholder="वर-वधू के लिए शुभकामना संदेश...">
+            <button type="submit" class="rsvp-btn">व्हाट्सएप पर भेजें 💬</button>
+          </form>
+        </div>
+
+        <div class="parivar-footer-box">
+          <div style="font-family:'Rozha One',serif; font-size:1.1rem; color:var(--royal-maroon);">॥ दर्शनाभिलाषी ॥</div>
+          <div style="font-size:0.85rem; font-weight:600; color:#3b1c14; margin-top:4px;">
+            समस्त पाटीदार परिवार • ग्राम सिन्दौड़ा
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <button class="music-fab" id="music-btn" onclick="toggleMusic()">🎵</button>
+
+  <script>
+    const music = document.getElementById('bg-music');
+
+    function startAudioOnce() {
+      music.play().catch(() => {});
+      window.removeEventListener('touchstart', startAudioOnce);
+      window.removeEventListener('click', startAudioOnce);
+    }
+    window.addEventListener('touchstart', startAudioOnce, { once: true });
+    window.addEventListener('click', startAudioOnce, { once: true });
+
+    function toggleMusic() {
+      const btn = document.getElementById('music-btn');
+      if (music.paused) {
+        music.play();
+        btn.innerText = '🎵';
+      } else {
+        music.pause();
+        btn.innerText = '🔇';
+      }
+    }
+
+    function updateCountdown() {
+      const target = new Date('February 16, 2027 11:00:00').getTime();
+      const diff = target - Date.now();
+      if (diff > 0) {
+        document.getElementById('d').innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+        document.getElementById('h').innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        document.getElementById('m').innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        document.getElementById('s').innerText = Math.floor((diff % (1000 * 60)) / 1000);
+      }
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // AMBIENT MARIGOLD & ROSE PETALS
+    const canvas = document.getElementById('patrika-petals');
+    const ctx = canvas.getContext('2d');
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    const colors = ['#e6b856', '#ff9800', '#c2185b', '#ff5252'];
+    const petals = Array.from({ length: 24 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      rx: Math.random() * 7 + 4,
+      ry: Math.random() * 4 + 2.5,
+      vy: Math.random() * 1.1 + 0.5,
+      vx: (Math.random() - 0.5) * 0.8,
+      rot: Math.random() * Math.PI,
+      vrot: (Math.random() - 0.5) * 0.04,
+      color: colors[Math.floor(Math.random() * colors.length)]
+    }));
+
+    function drawPetals() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      petals.forEach(p => {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = 0.78;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.rx, p.ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        p.y += p.vy;
+        p.x += p.vx;
+        p.rot += p.vrot;
+        if (p.y > canvas.height + 10) {
+          p.y = -10;
+          p.x = Math.random() * canvas.width;
+        }
+      });
+      requestAnimationFrame(drawPetals);
+    }
+    drawPetals();
+
+    function sendPatrikaRSVP(e) {
+      e.preventDefault();
+      const name = document.getElementById('g-name').value;
+      const wish = document.getElementById('g-wish').value;
+      const msg = `॥ श्री गणेशाय नमः ॥\n*शाही विवाह पत्रिका - Ujjawal & Uma*\n\nनाम: ${name}\nशुभकामनाएं: ${wish || 'हार्दिक शुभकामनाएं!'}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+  </script>
+</body>
+</html>
